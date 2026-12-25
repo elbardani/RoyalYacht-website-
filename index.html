@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<style>
-background: linear-gradient(135deg,#0f172a,#1e3a5f);
-border: 1px solid rgba(255,215,0,.4);
-</style>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RoyalYacht - Trusted Custom Fiberglass Yachts</title>
+    <title>RoyalYacht | Custom Fiberglass Boats &amp; Yacht Builder</title>
+    <meta name="description" content="Explore RoyalYacht fiberglass boats, including 22ft, 25ft and 30ft models, custom configurations, manufacturing capabilities and worldwide delivery support.">
+    <meta name="theme-color" content="#0a2540">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="RoyalYacht | Custom Fiberglass Boats">
+    <meta property="og:description" content="Explore RoyalYacht fiberglass boats, model specifications and custom build options.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
@@ -53,6 +55,7 @@ border: 1px solid rgba(255,215,0,.4);
     </style>
 </head>
 <body class="font-sans text-navy-800 bg-white">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ==================== HEADER / NAVIGATION ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-navy-800 text-white">
@@ -67,7 +70,7 @@ border: 1px solid rgba(255,215,0,.4);
             </a>
 
             <!-- Desktop Nav -->
-            <nav class="hidden lg:flex items-center gap-10 text-sm font-medium">
+            <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-10 text-sm font-medium">
                 <a href="#home" class="nav-link hover:text-gold-500 transition" data-page="home">HOME</a>
                 <a href="#about" class="nav-link hover:text-gold-500 transition" data-page="about">ABOUT US</a>
                 <a href="#models" class="nav-link hover:text-gold-500 transition" data-page="models">MODELS</a>
@@ -84,14 +87,14 @@ border: 1px solid rgba(255,215,0,.4);
             </a>
 
             <!-- Mobile Menu Toggle -->
-            <button id="mobileMenuBtn" class="lg:hidden text-white text-xl">
-                <i class="fas fa-bars"></i>
+            <button id="mobileMenuBtn" type="button" class="lg:hidden text-white text-xl" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
 
         <!-- Mobile Nav -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 px-6 py-4">
-            <nav class="flex flex-col gap-4 text-sm">
+        <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 px-6 py-4" aria-hidden="true">
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-4 text-sm">
                 <a href="#home" class="nav-link py-2" data-page="home">HOME</a>
                 <a href="#about" class="nav-link py-2" data-page="about">ABOUT US</a>
                 <a href="#models" class="nav-link py-2" data-page="models">MODELS</a>
@@ -103,7 +106,7 @@ border: 1px solid rgba(255,215,0,.4);
         </div>
     </header>
 
-    <main class="pt-16">
+    <main id="main-content" class="pt-20">
 
     <!-- ==================== HOME PAGE ==================== -->
     <section id="page-home" class="page-section active">
