@@ -64,7 +64,7 @@
             <a href="#home" class="flex items-center gap-3 nav-logo">
                 <i class="fas fa-ship text-gold-500 text-3xl"></i>
                 <div>
-                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">RoyalYacht</h1>
+                    <span class="text-xl md:text-2xl font-bold tracking-wide">RoyalYacht</span>
                     <p class="text-[11px] text-gray-300 tracking-widest uppercase">Premium Yacht Builder</p>
                 </div>
             </a>
@@ -113,7 +113,7 @@
 
         <!-- Hero -->
         <div class="relative min-h-[820px] overflow-hidden bg-navy-900">
-            <img src="https://aka.doubaocdn.com/s/MUvt1wsMp7" alt="Boat illustration" class="absolute inset-0 w-full h-full object-cover brightness-110" / loading="eager" fetchpriority="high" decoding="async">
+            <img src="https://aka.doubaocdn.com/s/MUvt1wsMp7" alt="RoyalYacht fiberglass boat cruising on the water" class="absolute inset-0 w-full h-full object-cover brightness-110" / loading="eager" fetchpriority="high" decoding="async">
             <div class="absolute inset-0 bg-gradient-to-r from-navy-900/85 via-navy-900/40 to-transparent"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-navy-900/15 via-navy-900/05 to-navy-900/80"></div>
             <div class="relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center py-20">
@@ -1720,56 +1720,56 @@
     </footer>
 
     <!-- ==================== JAVASCRIPT ROUTING ==================== -->
-    <script>
-        // SPA Hash Router
-        const pages = ['home', 'about', 'models', 'gallery', 'customization', 'our-builds', 'contact',
-                       'model-30ft', 'model-25ft', 'model-22ft', 'model-custom'];
-
-        function navigateTo(pageName) {
-            // All routes share one document scroll position. Reset it before
-            // revealing the next page so each page opens at its own hero.
-            window.scrollTo(0, 0);
-
-            // Hide all pages
-            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
-
-            // Show target page
-            const target = document.getElementById('page-' + pageName);
-            if (target) {
-                target.classList.add('active');
-            } else {
-                document.getElementById('page-home').classList.add('active');
-            }
-
-            // Update nav active state
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                const linkPage = link.getAttribute('data-page');
-                // Highlight parent nav section for model pages
-                let activeSection = linkPage;
-                if (pageName.startsWith('model-')) activeSection = 'models';
-                if (linkPage === activeSection) link.classList.add('active');
-            });
-
-            // Close mobile menu
-            document.getElementById('mobileMenu').classList.add('hidden');
-        }
-
-        function handleRoute() {
-            const hash = window.location.hash.replace('#', '') || 'home';
-            navigateTo(hash);
-        }
-
-        // Initialize
-        window.addEventListener('hashchange', handleRoute);
-        window.addEventListener('DOMContentLoaded', handleRoute);
-
-        // Mobile menu toggle
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
+<script>
+(() => {
+    const pages = new Set(['home','about','models','gallery','customization','our-builds','contact','model-30ft','model-25ft','model-22ft','model-custom']);
+    const menu = document.getElementById('mobileMenu');
+    const button = document.getElementById('mobileMenuBtn');
+    function closeMenu() {
+        menu.classList.add('hidden');
+        menu.setAttribute('aria-hidden', 'true');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Open navigation menu');
+    }
+    function navigate(requestedPage) {
+        const pageName = pages.has(requestedPage) ? requestedPage : 'home';
+        const target = document.getElementById('page-' + pageName);
+        document.querySelectorAll('.page-section').forEach((section) => {
+            const active = section === target;
+            section.classList.toggle('active', active);
+            section.setAttribute('aria-hidden', String(!active));
+            section.inert = !active;
         });
-
-    </script>
+        const activeNav = pageName.startsWith('model-') ? 'models' : pageName;
+        document.querySelectorAll('.nav-link[data-page]').forEach((link) => {
+            const active = link.getAttribute('data-page') === activeNav;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        closeMenu();
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        if (requestedPage !== pageName && window.location.hash) window.history.replaceState(null, '', '#home');
+    }
+    function handleRoute() { navigate(window.location.hash.replace('#', '') || 'home'); }
+    button.addEventListener('click', () => {
+        const opening = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !opening);
+        menu.setAttribute('aria-hidden', String(!opening));
+        button.setAttribute('aria-expanded', String(opening));
+        button.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu');
+    });
+    menu.addEventListener('click', (event) => {
+        if (event.target.closest('a[href^="#"]')) closeMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !menu.classList.contains('hidden')) { closeMenu(); button.focus(); }
+    });
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('DOMContentLoaded', handleRoute);
+    handleRoute();
+})();
+</script>
 <a href="https://wa.me/8615507918243?text=Hello%20I%20am%20interested%20in%20your%20yachts."
    class="wa-button"
    target="_blank"
@@ -1885,6 +1885,14 @@
         font-size:14px;
     }
 }
+</style>
+<style>
+:focus-visible{outline:3px solid #c9a962;outline-offset:3px;}
+.skip-link{position:absolute;z-index:100000;top:8px;left:8px;padding:12px 16px;transform:translateY(-160%);border-radius:6px;background:#fff;color:#061a30;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.18);}
+.skip-link:focus{transform:translateY(0);}
+.wa-button:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+@media(max-width:768px){.wa-button:hover{width:60px!important;padding-left:0!important;justify-content:center!important;}.wa-text{display:none!important;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
 </style>
 </body>
 </html>
